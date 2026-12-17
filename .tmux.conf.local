@@ -20,7 +20,7 @@ tmux_conf_new_session_prompt=false
 #   - true
 #   - false (default)
 #   - disabled (do not modify new-window bindings)
-tmux_conf_new_window_retain_current_path=false
+tmux_conf_new_window_retain_current_path=true
 
 # new window tries to reconnect ssh sessions, possible values are:
 #   - true
@@ -67,24 +67,27 @@ tmux_conf_24b_colour=auto
 #   - tmux_conf_theme_synchronized
 tmux_conf_theme=enabled
 
-# default theme
-tmux_conf_theme_colour_1="#080808"    # dark gray
-tmux_conf_theme_colour_2="#303030"    # gray
-tmux_conf_theme_colour_3="#8a8a8a"    # light gray
-tmux_conf_theme_colour_4="#00afff"    # light blue
-tmux_conf_theme_colour_5="#ffff00"    # yellow
-tmux_conf_theme_colour_6="#080808"    # dark gray
-tmux_conf_theme_colour_7="#e4e4e4"    # white
-tmux_conf_theme_colour_8="#080808"    # dark gray
-tmux_conf_theme_colour_9="#ffff00"    # yellow
-tmux_conf_theme_colour_10="#ff00af"   # pink
-tmux_conf_theme_colour_11="#5fff00"   # green
-tmux_conf_theme_colour_12="#8a8a8a"   # light gray
-tmux_conf_theme_colour_13="#e4e4e4"   # white
-tmux_conf_theme_colour_14="#080808"   # dark gray
-tmux_conf_theme_colour_15="#080808"   # dark gray
-tmux_conf_theme_colour_16="#d70000"   # red
-tmux_conf_theme_colour_17="#e4e4e4"   # white
+# Catppuccin Latte (https://catppuccin.com/palette), mapped onto the default
+# theme's slots: same layout, each colour swapped for its Latte counterpart.
+# The status bar is light (mantle), so the default theme's "white" highlight
+# segment becomes dark (text) to keep standing out.
+tmux_conf_theme_colour_1="#e6e9ef"    # mantle   - status bar bg, text on accents
+tmux_conf_theme_colour_2="#ccd0da"    # surface0 - pane border, last window bg
+tmux_conf_theme_colour_3="#6c6f85"    # subtext0 - status bar text
+tmux_conf_theme_colour_4="#1e66f5"    # blue     - current window, active border
+tmux_conf_theme_colour_5="#df8e1d"    # yellow   - messages, copy mode
+tmux_conf_theme_colour_6="#eff1f5"    # base     - session name text
+tmux_conf_theme_colour_7="#eff1f5"    # base     - uptime text
+tmux_conf_theme_colour_8="#eff1f5"    # base
+tmux_conf_theme_colour_9="#df8e1d"    # yellow   - session name bg, copy-mode border
+tmux_conf_theme_colour_10="#ea76cb"   # pink     - uptime bg
+tmux_conf_theme_colour_11="#40a02b"   # green
+tmux_conf_theme_colour_12="#6c6f85"   # subtext0 - status right text
+tmux_conf_theme_colour_13="#eff1f5"   # base     - username text
+tmux_conf_theme_colour_14="#eff1f5"   # base     - hostname text
+tmux_conf_theme_colour_15="#e6e9ef"   # mantle   - status right bg
+tmux_conf_theme_colour_16="#d20f39"   # red      - username bg, sync border
+tmux_conf_theme_colour_17="#4c4f69"   # text     - hostname bg
 
 # default theme (ansi)
 #tmux_conf_theme_colour_1="colour0"
@@ -251,8 +254,8 @@ tmux_conf_theme_right_separator_sub='\uE0B3'  #   PowerlineSymbols.otf font, see
 #     - #{uptime_s}
 #     - #{username}
 #     - #{username_ssh}
-tmux_conf_theme_status_left=" ❐ #S | ↑#{?uptime_y, #{uptime_y}y,}#{?uptime_d, #{uptime_d}d,}#{?uptime_h, #{uptime_h}h,}#{?uptime_m, #{uptime_m}m,} "
-tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} "
+tmux_conf_theme_status_left="#[range=user|sesh] ❐ #S #[norange]| ↑#{?uptime_y, #{uptime_y}y,}#{?uptime_d, #{uptime_d}d,}#{?uptime_h, #{uptime_h}h,}#{?uptime_m, #{uptime_m}m,} "
+tmux_conf_theme_status_right=" #{tmux_mode_indicator} #{mouse}#{pairing}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} "
 
 # status left style
 tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_8"
@@ -309,22 +312,26 @@ tmux_conf_battery_bar_length="auto"
 #   - gradient (default)
 #   - heat
 #   - "colour_full_fg,colour_empty_fg,colour_bg"
-tmux_conf_battery_bar_palette="gradient"
+#tmux_conf_battery_bar_palette="gradient"
 #tmux_conf_battery_bar_palette="#d70000,#e4e4e4,#000000"   # red, white, black
+# Catppuccin Latte: red, maroon, peach, yellow, green (empty -> full)
+tmux_conf_battery_bar_palette="gradient(#d20f39,#e64553,#fe640b,#df8e1d,#40a02b)"
 
 # battery hbar palette, possible values are:
 #   - gradient (default)
 #   - heat
 #   - "colour_low,colour_half,colour_full"
-tmux_conf_battery_hbar_palette="gradient"
+#tmux_conf_battery_hbar_palette="gradient"
 #tmux_conf_battery_hbar_palette="#d70000,#ff5f00,#5fff00"  # red, orange, green
+tmux_conf_battery_hbar_palette="#d20f39,#fe640b,#40a02b"  # Latte red, peach, green
 
 # battery vbar palette, possible values are:
 #   - gradient (default)
 #   - heat
 #   - "colour_low,colour_half,colour_full"
-tmux_conf_battery_vbar_palette="gradient"
+#tmux_conf_battery_vbar_palette="gradient"
 #tmux_conf_battery_vbar_palette="#d70000,#ff5f00,#5fff00"  # red, orange, green
+tmux_conf_battery_vbar_palette="#d20f39,#fe640b,#40a02b"  # Latte red, peach, green
 
 # symbols used to indicate whether battery is charging or discharging
 tmux_conf_battery_status_charging="↑"       # U+2191
@@ -346,14 +353,18 @@ tmux_conf_theme_clock_style="24"
 #   - disabled
 # on macOS, this requires installing reattach-to-user-namespace, see README.md
 # on Linux, this requires xsel, xclip or wl-copy
-tmux_conf_copy_to_os_clipboard=false
+tmux_conf_copy_to_os_clipboard=true
 
 
 # -- user customizations -------------------------------------------------------
 # this is the place to override or undo settings
 
 # increase history size
-#set -g history-limit 10000
+set -g history-limit 50000
+
+# killing the current session (e.g. ^d in the sesh picker) switches to the
+# most recent remaining session instead of detaching
+set -g detach-on-destroy off
 
 # start with mouse mode enabled
 set -g mouse on
@@ -394,7 +405,7 @@ tmux_conf_update_plugins_on_launch=true
 # by default, reloading the configuration will update tpm and all plugins
 #   - true (default)
 #   - false
-tmux_conf_update_plugins_on_reload=true
+tmux_conf_update_plugins_on_reload=false
 
 # by default, reloading the configuration will uninstall tpm and plugins when no
 # plugins are enabled
@@ -420,65 +431,72 @@ set -g @resurrect-strategy-vim 'session'
 set -g @resurrect-strategy-nvim 'session'
 set -g @resurrect-processes 'false'
 
-# set -g @plugin 'catppuccin/tmux'
-# set -g @catppuccin_flavour 'latte'
-#set -g @plugin 'tmux-plugins/tmux-continuum'
-#set -g @continuum-restore 'on'
+# save sessions every 15 minutes and restore them when the tmux server starts
+set -g @plugin 'tmux-plugins/tmux-continuum'
+set -g @continuum-save-interval '15'
+set -g @continuum-restore 'on'
 
-set -g @plugin 'sainnhe/tmux-fzf'
-bind-key "f" run-shell -b "$HOME/.tmux/plugins/tmux-fzf/scripts/window.sh switch"
+# Ctrl-h/j/k/l move across tmux panes and nvim splits alike (nvim needs the
+# christoomey/vim-tmux-navigator plugin too). Ctrl-l was oh-my-tmux's "clear
+# screen and history"; that moves to <prefix> Ctrl-k.
+set -g @plugin 'christoomey/vim-tmux-navigator'
+bind-key C-k send-keys C-l \; run-shell "sleep 0.2" \; clear-history
 
-set -g @plugin 'rose-pine/tmux'
-set -g @rose_pine_variant 'dawn'
+# <prefix> Ctrl-e: fzf over every URL, path, hash and word in the pane;
+# Enter inserts it, Tab copies it (default <prefix> Tab is last-window here)
+set -g @plugin 'laktak/extrakto'
+set -g @extrakto_key 'C-e'
 
-set -g @rose_pine_host 'on' # Enables hostname in the status bar
-set -g @rose_pine_hostname_short 'on' # Makes the hostname shorter by using tmux's '#h' format
-set -g @rose_pine_date_time '' # It accepts the date UNIX command format (man date for info)
-set -g @rose_pine_user 'on' # Turn on the username component in the statusbar
-set -g @rose_pine_directory 'on' # Turn on the current folder component in the status bar
+# this repo's scripts/ folder, found through the tmux.conf.local symlink so the
+# repo can live anywhere; also points extrakto at the Latte-coloured fzf
+run-shell 'd="$(dirname "$(readlink -f "$TMUX_CONF_LOCAL")")/scripts"; tmux set-environment -g TMUX_CONFIG_SCRIPTS "$d"; tmux set -g @extrakto_fzf_tool "$d/fzf-latte"'
 
-set -g @rose_pine_bar_bg_disable 'on' # Disables background color, for transparent terminal emulators
-# If @rose_pine_bar_bg_disable is set to 'on', uses the provided value to set the background color
-# It can be any of the on tmux (named colors, 256-color set, `default` or hex colors)
-# See more on http://man.openbsd.org/OpenBSD-current/man1/tmux.1#STYLES
-set -g @rose_pine_bar_bg_disabled_color_option 'default'
+# sesh session picker (brew install joshmedeski/sesh/sesh)
+# opens on tmux sessions; ^w inside the picker lists windows of every session
+bind-key "f" run-shell '"$TMUX_CONFIG_SCRIPTS/sesh-picker.sh"'
 
-# Some of these are mutually exclusive, recommended to test which one you like
-set -g @rose_pine_only_windows 'on' # Leaves only the window module, for max focus and space
-set -g @rose_pine_window_status_separator "  " # Changes the default icon that appears between window names
-set -g @rose_pine_disable_active_window_menu 'on' # Disables the menu that shows the active window on the left
-set -g @rose_pine_default_window_behavior 'on' # Forces tmux default window list behaviour
+# clicking the session name in status-left (marked with range=user|sesh in
+# tmux_conf_theme_status_left) opens the same picker; other status-line clicks
+# keep tmux's default of selecting the clicked window
+bind-key -n MouseDown1Status if-shell -F '#{==:#{mouse_status_range},sesh}' {
+  run-shell '"$TMUX_CONFIG_SCRIPTS/sesh-picker.sh"'
+} {
+  switch-client -t =
+}
 
-set -g @rose_pine_show_current_program 'on' # Forces tmux to show the current running program as window name
-set -g @rose_pine_show_pane_directory 'on' # Forces tmux to show the current directory as window name
-# Previously set -g @rose_pine_window_tabs_enabled
+# <prefix> R: make the current pane's directory this session's root, the
+# directory new windows (<prefix> c) open in. tmux fixes a session's root when
+# the session is created (<prefix> C-c copies the current session's), so a
+# session started in one repo and then cd'd into a worktree keeps opening
+# windows in the first repo until it is re-rooted here.
+bind-key R attach-session -c "#{pane_current_path}" \; display-message "session root: #{pane_current_path}"
 
-# Example values for these can be:
-set -g @rose_pine_left_separator ' > ' # The strings to use as separators are 1-space padded
-set -g @rose_pine_right_separator ' < ' # Accepts both normal chars & nerdfont icons
-set -g @rose_pine_field_separator '  ' # Default is two-space-padded, but can be set to anything
-set -g @rose_pine_window_separator ' - ' # Replaces the default `:` between the window number and name
+# window picker for the current session (by index, since window names repeat)
+bind-key "w" run-shell '"$TMUX_CONFIG_SCRIPTS/window-picker.sh" "#{session_name}"'
 
-# These are not padded
-set -g @rose_pine_session_icon '' # Changes the default icon to the left of the session name
-set -g @rose_pine_current_window_icon '' # Changes the default icon to the left of the active window name
-set -g @rose_pine_folder_icon '' # Changes the default icon to the left of the current directory folder
-set -g @rose_pine_username_icon '' # Changes the default icon to the right of the hostname
-set -g @rose_pine_hostname_icon '󰒋' # Changes the default icon to the right of the hostname
-set -g @rose_pine_date_time_icon '󰃰' # Changes the default icon to the right of the date module
+# <prefix> S: floating scratch shell in the current directory, centred over
+# the window (tmux 3.8 floating panes; <prefix> * is the built-in small one)
+bind-key "S" new-pane -x 80% -y 75% -X 10% -Y 12% -c "#{pane_current_path}"
 
-# Very beta and specific opt-in settings, tested on v3.2a, look at issue #10
-set -g @rose_pine_prioritize_windows 'on' # Disables the right side functionality in a certain window count / terminal width
-set -g @rose_pine_width_to_hide '80' # Specify a terminal width to toggle off most of the right side functionality
-set -g @rose_pine_window_count '5' # Specify a number of windows, if there are more than the number, do the same as width_to_hide
-
-# Add to the beginning / end of the left and right sections your own.
-set -g @rose_pine_status_left_prepend_section '#{tmux_mode_indicator}'
-set -g @rose_pine_status_left_append_section 'It works'
-set -g @rose_pine_status_right_prepend_section 'with normal text'
-set -g @rose_pine_status_right_append_section 'too'
-
+# mode indicator at the start of status-right (#{tmux_mode_indicator}); it
+# covers prefix, copy and sync, so #{prefix} and #{synchronized} were dropped
 set -g @plugin 'MunifTanjim/tmux-mode-indicator'
+set -g @mode_indicator_empty_prompt ' TMUX '
+set -g @mode_indicator_prefix_prompt ' WAIT '
+set -g @mode_indicator_copy_prompt ' COPY '
+set -g @mode_indicator_sync_prompt ' SYNC '
+set -g @mode_indicator_empty_mode_style 'fg=#6c6f85,bg=#ccd0da'
+set -g @mode_indicator_prefix_mode_style 'fg=#eff1f5,bg=#1e66f5,bold'
+set -g @mode_indicator_copy_mode_style 'fg=#eff1f5,bg=#df8e1d,bold'
+set -g @mode_indicator_sync_mode_style 'fg=#eff1f5,bg=#d20f39,bold'
+
+# Catppuccin Latte for right-click menus and popups (oh-my-tmux's theme
+# doesn't cover these)
+set -g menu-style "fg=#4c4f69,bg=#eff1f5"
+set -g menu-selected-style "fg=#eff1f5,bg=#1e66f5,bold"
+set -g menu-border-style "fg=#9ca0b0,bg=#eff1f5"
+set -g popup-style "fg=#4c4f69,bg=#eff1f5"
+set -g popup-border-style "fg=#9ca0b0,bg=#eff1f5"
 
 
 # -- custom variables ----------------------------------------------------------
